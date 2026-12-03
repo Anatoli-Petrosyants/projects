@@ -16,11 +16,11 @@
   --accent-soft: rgba(10, 132, 255, 0.14);
   --star: #f5b301;
   --shadow: 0 1px 2px rgba(0,0,0,.4), 0 12px 40px rgba(0,0,0,.5);
-  --heat-0: #191920;
-  --heat-1: #0e4429;
-  --heat-2: #006d32;
-  --heat-3: #26a641;
-  --heat-4: #39d353;
+  --heat-0: rgba(255, 255, 255, 0.045);
+  --heat-1: #1d3d2e;
+  --heat-2: #28634a;
+  --heat-3: #3a9068;
+  --heat-4: #5cc08f;
   --radius: 16px;
   --radius-sm: 10px;
   --maxw: 1080px;
@@ -45,11 +45,11 @@ html[data-theme="light"] {
   --accent-soft: rgba(0, 96, 223, 0.10);
   --star: #e0a106;
   --shadow: 0 1px 2px rgba(0,0,0,.06), 0 12px 40px rgba(0,0,0,.08);
-  --heat-0: #ebedf0;
-  --heat-1: #9be9a8;
-  --heat-2: #40c463;
-  --heat-3: #30a14e;
-  --heat-4: #216e39;
+  --heat-0: #eef0f3;
+  --heat-1: #cdebd8;
+  --heat-2: #9bd5b1;
+  --heat-3: #62b588;
+  --heat-4: #3a8f63;
 }
 
 @media (prefers-color-scheme: light) {
@@ -69,11 +69,11 @@ html[data-theme="light"] {
     --accent-soft: rgba(0, 96, 223, 0.10);
     --star: #e0a106;
     --shadow: 0 1px 2px rgba(0,0,0,.06), 0 12px 40px rgba(0,0,0,.08);
-  --heat-0: #ebedf0;
-  --heat-1: #9be9a8;
-  --heat-2: #40c463;
-  --heat-3: #30a14e;
-  --heat-4: #216e39;
+  --heat-0: #eef0f3;
+  --heat-1: #cdebd8;
+  --heat-2: #9bd5b1;
+  --heat-3: #62b588;
+  --heat-4: #3a8f63;
   }
 }
 
@@ -274,18 +274,34 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: none; }
 
 /* ---------- snapshot card (stats + contribution calendar) ---------- */
 .snapshot {
-  background: var(--bg-elev);
+  background:
+    radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--heat-4) 7%, transparent), transparent 55%),
+    var(--bg-elev);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: 24px;
   overflow: hidden;
 }
-/* The stats grid draws its own frame when it stands alone; inside the card the
-   card supplies it. */
-.snapshot .stats { border: 0; border-radius: 0; }
+/* The stats grid draws its own frame when it stands alone; inside the card
+   the card supplies it, and soft fading dividers replace the hard 1px grid. */
+.snapshot .stats { border: 0; border-radius: 0; background: none; gap: 0; }
+.snapshot .stat { background: none; position: relative; padding: 26px 24px 22px; }
+.snapshot .stat + .stat::before {
+  content: ""; position: absolute; left: 0; top: 22%; bottom: 22%; width: 1px;
+  background: linear-gradient(transparent, var(--border-strong), transparent);
+}
+.snapshot .stat__value { font-weight: 600; letter-spacing: -.035em; }
+.snapshot .stat__label { color: var(--text-faint); }
+@media (max-width: 620px) {
+  .snapshot .stat:nth-child(odd)::before { display: none; }
+}
 
 .snapshot__graph {
-  border-top: 1px solid var(--border);
-  padding: clamp(16px, 2vw, 24px);
+  position: relative;
+  padding: clamp(18px, 2.4vw, 28px);
+}
+.snapshot__graph::before {
+  content: ""; position: absolute; top: 0; left: 24px; right: 24px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
 }
 
 .snapshot__head {
@@ -294,12 +310,13 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: none; }
   align-items: baseline;
   justify-content: space-between;
   gap: 6px 16px;
-  margin-bottom: 18px;
+  margin-bottom: 20px;
 }
 .snapshot__head h2 {
-  font-size: clamp(1.05rem, 2.4vw, 1.3rem);
-  font-weight: 600;
-  letter-spacing: -.02em;
+  font-size: clamp(1rem, 2.2vw, 1.18rem);
+  font-weight: 500;
+  letter-spacing: -.015em;
+  color: var(--text-dim);
 }
 .snapshot__head .muted { font-size: .85rem; }
 
@@ -307,7 +324,7 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: none; }
    weekday column and the day grid share one grid so the labels line up; the
    columns are fractions, so the graph fills whatever width the card has and
    the cells stay square by aspect-ratio. */
-.calendar { --gap: 3px; }
+.calendar { --gap: 4px; }
 
 .calendar__scroll {
   overflow-x: auto;
@@ -329,9 +346,9 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: none; }
   grid-column: 2;
   display: grid;
   gap: var(--gap);
-  font-size: .76rem;
+  font-size: .74rem;
   line-height: 1;
-  color: var(--text-dim);
+  color: var(--text-faint);
 }
 
 .calendar__weekdays {
@@ -342,7 +359,7 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: none; }
   align-items: center;
   font-size: .7rem;
   line-height: 1;
-  color: var(--text-dim);
+  color: var(--text-faint);
 }
 
 .calendar__days {
@@ -355,20 +372,19 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: none; }
 
 .calendar__day {
   aspect-ratio: 1;
-  border-radius: 3px;
+  border-radius: 30%;
   background: var(--heat-0);
-  outline: 1px solid var(--border);
-  outline-offset: -1px;
+  transition: transform .15s ease;
 }
 
 .calendar__day[data-level="1"] { background: var(--heat-1); }
 .calendar__day[data-level="2"] { background: var(--heat-2); }
 .calendar__day[data-level="3"] { background: var(--heat-3); }
 .calendar__day[data-level="4"] { background: var(--heat-4); }
-.calendar__day[title]:hover { outline-color: var(--border-strong); }
+.calendar__day[title]:hover { transform: scale(1.35); }
 
 /* Padding slots for the partial first and last weeks. */
-.calendar__day--void { background: none; outline: none; }
+.calendar__day--void { background: none; }
 
 /* ---------- timeline ---------- */
 .timeline { display: grid; gap: 0; }
