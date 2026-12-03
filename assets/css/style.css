@@ -283,21 +283,31 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: none; }
 .work-filter__btn:hover { color: var(--text); border-color: var(--border-strong); }
 .work-filter__btn[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
 
-/* --w is the phone's width; the grid, the phone and the tile all read it.
-   Columns are exactly one phone wide and pushed apart with space-between, so
-   the first phone starts on the page's left edge and the last ends on its
-   right edge, flush with the stats and graph above. */
+/* --w is the phone's width; the phone and the tile both read it. On wide
+   screens the columns share the content width (1fr) with a fixed gap, and
+   each item is a size container, so the phone fills its column: the first
+   phone starts on the content's left edge and the last ends on its right
+   edge, flush with the stats and graph above. Narrower screens cap the
+   phone at 250px. */
 .showcase {
   --w: min(250px, 70vw);
   list-style: none; padding: 0 0 48px;
   display: grid; grid-template-columns: var(--w); justify-content: center;
-  gap: 88px 24px;
+  gap: 88px 40px;
 }
 @media (min-width: 640px) {
-  .showcase { --w: min(250px, calc((100vw - 72px) / 2)); grid-template-columns: repeat(2, var(--w)); justify-content: space-between; }
+  .showcase { --w: min(250px, calc((100vw - 88px) / 2)); grid-template-columns: repeat(2, var(--w)); justify-content: space-between; }
 }
-@media (min-width: 940px) {
-  .showcase { grid-template-columns: repeat(3, var(--w)); }
+@media (min-width: 860px) {
+  .showcase { grid-template-columns: repeat(3, minmax(0, 1fr)); justify-content: stretch; }
+  .showcase__item { container-type: inline-size; --w: 100cqw; }
+}
+@media (min-width: 1000px) {
+  .showcase { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 80px; }
+  /* four columns are narrow: a smaller icon leaves the name and tagline room */
+  .showcase .tile { gap: 10px; }
+  .showcase .tile__icon { width: 52px; height: 52px; border-radius: 12px; }
+  .showcase .tile__name { font-size: 1rem; }
 }
 
 .showcase__item { position: relative; display: flex; flex-direction: column; align-items: center; }
