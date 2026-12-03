@@ -295,7 +295,8 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: none; }
 .showcase__glow {
   position: absolute; inset: 8% 14% auto; height: 55%;
   border-radius: 50%; background: var(--tint); filter: blur(56px);
-  opacity: var(--glow); transition: opacity .7s ease; pointer-events: none;
+  opacity: var(--glow); pointer-events: none;
+  transition: opacity .7s ease, transform .7s cubic-bezier(.16, 1, .3, 1);
 }
 
 .device {
@@ -303,7 +304,7 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: none; }
      a black bezel inside it, side buttons as pseudo-elements and a Dynamic
      Island over the screen. Sizes are in em off the phone's width, so the
      buttons and island scale with it. */
-  --w: min(268px, 74vw);
+  --w: min(250px, 70vw);
   position: relative; display: block; width: var(--w);
   font-size: calc(var(--w) / 23.2);
   padding: .32em; border-radius: 4.6em;
@@ -352,7 +353,7 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: none; }
   background: var(--text); opacity: .12; filter: blur(8px);
 }
 @media (hover: hover) {
-  .showcase__item:hover .showcase__glow { opacity: calc(var(--glow) * 2); }
+  .showcase__item:hover .showcase__glow { opacity: calc(var(--glow) * 2); transform: scale(1.3); }
   .showcase__item:hover .device { transform: scale(1.04); }
 }
 
