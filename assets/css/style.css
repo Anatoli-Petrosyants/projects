@@ -283,15 +283,24 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: none; }
 .work-filter__btn:hover { color: var(--text); border-color: var(--border-strong); }
 .work-filter__btn[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
 
+/* --w is the phone's width; the grid, the phone and the tile all read it.
+   Columns are exactly one phone wide and pushed apart with space-between, so
+   the first phone starts on the page's left edge and the last ends on its
+   right edge, flush with the stats and graph above. */
 .showcase {
+  --w: min(250px, 70vw);
   list-style: none; padding: 0 0 48px;
-  display: grid; grid-template-columns: 1fr; gap: 88px 24px;
+  display: grid; grid-template-columns: var(--w); justify-content: center;
+  gap: 88px 24px;
 }
-@media (min-width: 640px) { .showcase { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 940px) { .showcase { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 640px) {
+  .showcase { --w: min(250px, calc((100vw - 72px) / 2)); grid-template-columns: repeat(2, var(--w)); justify-content: space-between; }
+}
+@media (min-width: 940px) {
+  .showcase { grid-template-columns: repeat(3, var(--w)); }
+}
 
-/* --w is the phone's width. The tile under it reads it too, so the two line up. */
-.showcase__item { --w: min(250px, 70vw); position: relative; display: flex; flex-direction: column; align-items: center; }
+.showcase__item { position: relative; display: flex; flex-direction: column; align-items: center; }
 .showcase__item[hidden] { display: none; }
 .showcase__glow {
   position: absolute; inset: 8% 14% auto; height: 55%;
@@ -358,8 +367,9 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: none; }
 }
 
 .tile {
-  /* the tile's 8px padding sits outside the phone's edges, so its content lines up with them */
-  margin-top: 16px; width: 100%; max-width: calc(var(--w) + 16px);
+  /* the tile's 8px padding hangs outside the column, so its content lines up
+     with the phone's edges */
+  margin: 16px -8px 0; width: calc(100% + 16px);
   display: flex; align-items: center; gap: 12px; color: inherit;
   padding: 8px; border-radius: var(--radius); transition: background .18s ease;
 }
