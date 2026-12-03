@@ -353,9 +353,9 @@ def showcase_item(project, prefix):
     The phone plays the app's own App Store screenshots. Only the first one is
     a real src. The rest wait in data-src until main.js starts the carousel, so
     the home page does not fetch about 80 screenshots up front. Without JS the
-    phone shows that first screen and nothing else. The screen takes its aspect
-    ratio from the screenshots, so older 16:9 captures are not cropped to fit a
-    taller phone.
+    phone shows that first screen and nothing else. Every phone is the same
+    size: older 16:9 captures fill the taller screen and lose a little at the
+    sides rather than making a shorter phone.
 
     The phone and the tile both link to the project page. The phone's link is
     hidden from assistive tech and from tab order, so a keyboard user meets
@@ -367,10 +367,7 @@ def showcase_item(project, prefix):
     shots = screenshots(project["slug"])
 
     screens = ""
-    ratio = "540 / 1173"
     if shots:
-        width, height = image_size(shots[0])
-        ratio = "%d / %d" % (width, height)
         for number, shot in enumerate(shots):
             w, h = image_size(shot)
             src = "%sassets/img/shots/%s/%s" % (prefix, slug, e(shot.name))
@@ -410,7 +407,7 @@ def showcase_item(project, prefix):
 
     return """<li class="showcase__item" data-ownership="%(own)s" style="--tint:%(tint)s">
   <span class="showcase__glow" aria-hidden="true"></span>
-  <a class="device" href="%(href)s" tabindex="-1" aria-hidden="true" style="--ratio:%(ratio)s">
+  <a class="device" href="%(href)s" tabindex="-1" aria-hidden="true">
     <span class="device__screen"><span class="device__track">%(screens)s</span></span>
 %(dots)s
   </a>
@@ -428,7 +425,6 @@ def showcase_item(project, prefix):
         "own": e(project["ownership"]),
         "tint": e(project.get("tint", "var(--accent)")),
         "href": href,
-        "ratio": ratio,
         "screens": screens,
         "dots": dots,
         "prefix": prefix,
@@ -969,7 +965,6 @@ def build_index():
       <h2>Shipped to the App Store</h2>
       <p class="lead" style="margin-bottom:28px">
         Apps I built or led, from fitness and social/dating platforms used by millions to tools I designed and shipped on my own.
-        Each phone plays the app's real App Store screens. Open one for the full story.
       </p>
       {work_filter()}
       <ul class="showcase reveal">

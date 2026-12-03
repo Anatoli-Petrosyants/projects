@@ -118,8 +118,8 @@ is 45% on screen, so the home page does not load every screenshot up front. The
 carousel pauses on hover, in a hidden tab, and when the phone is off screen.
 With reduced motion it does not run at all. The filter pills (All / Client work
 / My apps, keyed on `ownership`) are rendered `hidden` and shown by JS. Every
-other column is offset with `:nth-child(... of :not([hidden]))`, so the offset
-stays right after filtering.
+phone has the same 540:1173 screen, so the grid lines up; older 16:9
+screenshots fill it with `object-fit: cover` and lose a little at the sides.
 
 The lightbox turns each gallery thumbnail into a button that opens the project
 page's `<dialog class="lightbox">` on the same image file, with on-screen arrows
