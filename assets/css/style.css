@@ -285,12 +285,13 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: none; }
 
 .showcase {
   list-style: none; padding: 0 0 48px;
-  display: grid; grid-template-columns: 1fr; gap: 64px 24px;
+  display: grid; grid-template-columns: 1fr; gap: 88px 24px;
 }
 @media (min-width: 640px) { .showcase { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 940px) { .showcase { grid-template-columns: repeat(3, 1fr); } }
 
-.showcase__item { position: relative; display: flex; flex-direction: column; align-items: center; }
+/* --w is the phone's width. The tile under it reads it too, so the two line up. */
+.showcase__item { --w: min(250px, 70vw); position: relative; display: flex; flex-direction: column; align-items: center; }
 .showcase__item[hidden] { display: none; }
 .showcase__glow {
   position: absolute; inset: 8% 14% auto; height: 55%;
@@ -304,7 +305,6 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: none; }
      a black bezel inside it, side buttons as pseudo-elements and a Dynamic
      Island over the screen. Sizes are in em off the phone's width, so the
      buttons and island scale with it. */
-  --w: min(250px, 70vw);
   position: relative; display: block; width: var(--w);
   font-size: calc(var(--w) / 23.2);
   padding: .32em; border-radius: 4.6em;
@@ -358,7 +358,8 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: none; }
 }
 
 .tile {
-  margin-top: 16px; width: 100%; max-width: 360px;
+  /* the tile's 8px padding sits outside the phone's edges, so its content lines up with them */
+  margin-top: 16px; width: 100%; max-width: calc(var(--w) + 16px);
   display: flex; align-items: center; gap: 12px; color: inherit;
   padding: 8px; border-radius: var(--radius); transition: background .18s ease;
 }
