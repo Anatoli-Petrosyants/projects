@@ -412,16 +412,14 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: none; }
 }
 
 /* ---------- snapshot card (stats + contribution calendar) ---------- */
-.snapshot {
-  background: var(--bg-elev);
-  border: 1px solid var(--border);
-  border-radius: 24px;
-  overflow: hidden;
-}
-/* The stats grid draws its own frame when it stands alone; inside the card
-   the card supplies it, and soft fading dividers replace the hard 1px grid. */
+/* Open layout: like the work showcase, the stats and the graph sit on the
+   page itself, with no panel behind them. Soft fading lines do the
+   separating that a card border used to do. */
+.snapshot { position: relative; }
 .snapshot .stats { border: 0; border-radius: 0; background: none; gap: 0; }
-.snapshot .stat { background: none; position: relative; padding: 26px 24px 22px; }
+.snapshot .stat { background: none; position: relative; padding: 8px 24px 26px; }
+.snapshot .stat:first-child { padding-left: 0; }
+.snapshot .stat__value { font-size: clamp(1.7rem, 3.4vw, 2.4rem); line-height: 1.1; }
 .snapshot .stat + .stat::before {
   content: ""; position: absolute; left: 0; top: 22%; bottom: 22%; width: 1px;
   background: linear-gradient(transparent, var(--border-strong), transparent);
@@ -430,15 +428,16 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: none; }
 .snapshot .stat__label { color: var(--text-faint); }
 @media (max-width: 620px) {
   .snapshot .stat:nth-child(odd)::before { display: none; }
+  .snapshot .stat:nth-child(odd) { padding-left: 0; }
 }
 
 .snapshot__graph {
   position: relative;
-  padding: clamp(18px, 2.4vw, 28px);
+  padding-top: clamp(22px, 3vw, 32px);
 }
 .snapshot__graph::before {
-  content: ""; position: absolute; top: 0; left: 24px; right: 24px; height: 1px;
-  background: linear-gradient(90deg, transparent, var(--border), transparent);
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, var(--border-strong), var(--border) 60%, transparent);
 }
 
 .snapshot__head {
@@ -542,11 +541,8 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: none; }
 }
 
 /* ---------- generic cards ---------- */
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-.card {
-  background: var(--bg-elev); border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 22px;
-}
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px 36px; }
+.card { border-top: 1px solid var(--border); padding-top: 20px; }
 .card h3 { margin-bottom: 6px; }
 
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -564,8 +560,10 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: none; }
 .back-link {
   display: inline-flex; align-items: center; gap: 6px;
   color: var(--text-dim); font-size: .9rem; margin-bottom: 28px;
+  white-space: nowrap;
 }
 .back-link:hover { color: var(--text); text-decoration: none; }
+.back-link svg { width: 16px; height: 16px; flex: none; }
 
 .project-hero { display: flex; gap: 22px; align-items: flex-start; flex-wrap: wrap; }
 .project-hero__icon {
@@ -575,22 +573,35 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: none; }
 .project-hero__body { flex: 1 1 320px; min-width: 0; }
 .project-hero h1 { font-size: clamp(2rem, 4.4vw, 2.9rem); margin-bottom: 10px; }
 
+/* Open, like the home page stats: no panel, a fading hairline on top and
+   soft dividers between facts. */
 .facts {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 1px; background: var(--border); border: 1px solid var(--border);
-  border-radius: var(--radius); overflow: hidden; margin-top: 36px;
+  position: relative; display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  margin-top: 36px; padding-top: 22px;
 }
-.fact { background: var(--bg-elev); padding: 16px 18px; }
+.facts::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, var(--border-strong), var(--border) 60%, transparent);
+}
+.fact { position: relative; padding: 2px 20px 4px; }
+.fact:first-child { padding-left: 0; }
+.fact + .fact::before {
+  content: ""; position: absolute; left: 0; top: 10%; bottom: 10%; width: 1px;
+  background: linear-gradient(transparent, var(--border-strong), transparent);
+}
+@media (max-width: 720px) {
+  .facts { grid-template-columns: repeat(2, 1fr); row-gap: 18px; }
+  .fact:nth-child(odd) { padding-left: 0; }
+  .fact:nth-child(odd)::before { display: none; }
+}
 .fact__label {
   font-size: .72rem; text-transform: uppercase; letter-spacing: .09em;
   color: var(--text-faint); margin-bottom: 4px;
 }
 .fact__value { font-weight: 500; font-size: .96rem; }
 
-.shot {
-  border-radius: var(--radius); border: 1px solid var(--border);
-  background: var(--bg-elev); padding: 8px; box-shadow: var(--shadow);
-}
+.shot { border-radius: var(--radius); box-shadow: var(--shadow); }
 
 /* horizontal screenshot strip on project pages */
 .gallery__strip { position: relative; }
@@ -866,28 +877,28 @@ html.is-lightbox-open, html.is-lightbox-open body { overflow: hidden; }
 
 .quotes {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(288px, 1fr));
-  grid-auto-rows: 1fr; gap: 16px;
+  gap: 40px 36px;
 }
+/* No panel: a hairline on top, as Experience and Toolkit use, and the
+   quote sits on the page. */
 .quote {
   display: flex; flex-direction: column; gap: 10px;
-  background: var(--bg-elev); border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 20px;
+  border-top: 1px solid var(--border); padding-top: 22px;
 }
 .quote__head { display: flex; align-items: center; gap: 8px; }
 .quote__score { font-size: .82rem; font-weight: 600; color: var(--text-dim); }
 .quote__title { font-size: .98rem; line-height: 1.35; letter-spacing: -0.01em; }
 .quote__text {
   color: var(--text-dim); font-size: .94rem; line-height: 1.6;
-  border-left: 2px solid var(--accent-soft); padding-left: 14px;
 }
 .quote__text::before { content: "\201C"; }
 .quote__text::after { content: "\201D"; }
 .quote__meta {
-  margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px 14px;
+  margin-top: 4px; display: flex; flex-wrap: wrap; gap: 6px 14px;
   font-size: .8rem; color: var(--text-faint);
 }
 
-.quotes__more { margin-top: 16px; }
+.quotes__more { margin-top: 36px; }
 .quotes__more > summary {
   cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 8px;
   border: 1px solid var(--border-strong); border-radius: 999px;
@@ -897,7 +908,7 @@ html.is-lightbox-open, html.is-lightbox-open body { overflow: hidden; }
 .quotes__more > summary::after { content: "\203A"; transform: rotate(90deg); font-size: 1.1rem; line-height: 1; }
 .quotes__more[open] > summary::after { transform: rotate(-90deg); }
 .quotes__more > summary:hover { border-color: var(--accent); color: var(--accent); }
-.quotes__more > .quotes { margin-top: 16px; }
+.quotes__more > .quotes { margin-top: 40px; }
 
 /* ---------- linkedin recommendations ---------- */
 .quotes--recs { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
