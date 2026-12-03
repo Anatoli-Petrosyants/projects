@@ -379,13 +379,6 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: none; }
 }
 .tile__meta span { white-space: nowrap; }
 .tile__meta span + span::before { content: "·"; margin-right: 8px; }
-.tile__view {
-  flex: none; padding: 5px 14px; border-radius: 999px;
-  background: var(--bg-elev-2); color: var(--accent);
-  font-size: .78rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
-  transition: background .18s ease, color .18s ease;
-}
-.tile:hover .tile__view { background: var(--accent-fill); color: #fff; }
 
 .badge {
   font-size: .68rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;

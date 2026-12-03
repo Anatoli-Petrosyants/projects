@@ -420,7 +420,6 @@ def showcase_item(project, prefix):
       <span class="tile__tag">%(tagline)s</span>
       <span class="tile__meta">%(meta)s</span>
     </span>
-    <span class="tile__view">View</span>
   </a>
 </li>""" % {
         "own": e(project["ownership"]),
