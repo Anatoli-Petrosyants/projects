@@ -612,10 +612,14 @@ def contribution_calendar():
 
     weeks = CONTRIB["weeks"]
 
+    # A month that only reaches into one or two columns at either end of the
+    # range has no room for its name, which would run into the next one
+    # ("NovDecember"). It keeps its columns but loses the label.
     months = ""
     for month in CONTRIB["months"]:
+        label = month["label"] if month["weeks"] >= 3 else ""
         months += '<span style="grid-column:span %d">%s</span>' % (
-            month["weeks"], e(month["label"]),
+            month["weeks"], e(label),
         )
 
     weekdays = ""
