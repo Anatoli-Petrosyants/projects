@@ -38,6 +38,9 @@ Three layers:
    `assets/img/icons/<slug>.jpg`, the wide collage `assets/img/apps/<slug>.jpg`
    and the per-screen gallery folder `assets/img/shots/<slug>/`.
    Rename a slug and all four must move.
+   `tint` is a hex colour taken once from the app icon (its most saturated
+   pixels, lightness normalised to 55%). It drives the glow behind that app's
+   phone in the home page's work showcase.
 3. **`data/contributions.json`** — a snapshot of the GitHub contribution
    calendar. Optional: `build.py` drops the home page's activity section when
    the file is absent rather than failing. There is no committed script that
@@ -103,9 +106,20 @@ reads `localStorage.theme` before first paint to avoid a flash.
 
 ### JavaScript
 
-`assets/js/main.js` is one IIFE, no modules, loaded with `defer`. It does five
+`assets/js/main.js` is one IIFE, no modules, loaded with `defer`. It does six
 things: theme toggle, `IntersectionObserver` scroll reveal for `.reveal`
-elements, the screenshot lightbox, the contact form, and analytics click events.
+elements, the work showcase, the screenshot lightbox, the contact form, and
+analytics click events.
+
+The work showcase on the home page (`showcase_item()` in `build.py`) shows each
+app as a phone that steps through its `assets/img/shots/<slug>/` screens. Only
+the first screen has a real `src`. The others sit in `data-src` until that phone
+is 45% on screen, so the home page does not load every screenshot up front. The
+carousel pauses on hover, in a hidden tab, and when the phone is off screen.
+With reduced motion it does not run at all. The filter pills (All / Client work
+/ My apps, keyed on `ownership`) are rendered `hidden` and shown by JS. Every
+other column is offset with `:nth-child(... of :not([hidden]))`, so the offset
+stays right after filtering.
 
 The lightbox turns each gallery thumbnail into a button that opens the project
 page's `<dialog class="lightbox">` on the same image file, with on-screen arrows

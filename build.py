@@ -347,24 +347,121 @@ def has_rating(project):
     return bool(project["rating"]) and project["ratingCount"] not in ("", "0")
 
 
-def app_card(project, prefix):
+def showcase_item(project, prefix):
+    """One app in the home page's work showcase: a phone and a store tile.
+
+    The phone plays the app's own App Store screenshots. Only the first one is
+    a real src. The rest wait in data-src until main.js starts the carousel, so
+    the home page does not fetch about 80 screenshots up front. Without JS the
+    phone shows that first screen and nothing else. The screen takes its aspect
+    ratio from the screenshots, so older 16:9 captures are not cropped to fit a
+    taller phone.
+
+    The phone and the tile both link to the project page. The phone's link is
+    hidden from assistive tech and from tab order, so a keyboard user meets
+    each app once, on the tile.
+    """
+    slug = e(project["slug"])
+    name = e(project["name"])
+    href = "%sprojects/%s.html" % (prefix, slug)
+    shots = screenshots(project["slug"])
+
+    screens = ""
+    ratio = "540 / 1173"
+    if shots:
+        width, height = image_size(shots[0])
+        ratio = "%d / %d" % (width, height)
+        for number, shot in enumerate(shots):
+            w, h = image_size(shot)
+            src = "%sassets/img/shots/%s/%s" % (prefix, slug, e(shot.name))
+            if number == 0:
+                screens += (
+                    '<img src="%s" alt="%s screenshot" width="%d" height="%d"'
+                    ' loading="lazy" decoding="async">' % (src, name, w, h)
+                )
+            else:
+                screens += (
+                    '<img data-src="%s" alt="" width="%d" height="%d"'
+                    ' loading="lazy" decoding="async">' % (src, w, h)
+                )
+    else:
+        screens = (
+            '<img src="%sassets/img/icons/%s.jpg" alt="%s app icon"'
+            ' width="512" height="512" loading="lazy" decoding="async">'
+            % (prefix, slug, name)
+        )
+
+    dots = ""
+    if len(shots) > 1:
+        dots = '<span class="device__dots" aria-hidden="true">%s</span>' % (
+            "<span></span>" * len(shots))
+
     badge = ""
     if project["ownership"] == "own":
         badge = '<span class="badge">My app</span>'
-    meta = [f"{e(project['genre'])}"]
+    meta = [e(project["genre"].split(" · ")[0])]
     if has_rating(project):
-        meta.append(f"★ {e(project['rating'])} ({e(project['ratingCount'])})")
+        meta.append("★ %s" % e(project["rating"]))
     else:
-        meta.append(f"New · {e(project['released'])}")
-    return f"""<a class="app-card" href="{prefix}projects/{e(project['slug'])}.html">
-  <img class="app-card__icon" src="{prefix}assets/img/icons/{e(project['slug'])}.jpg"
-       alt="{e(project['name'])} app icon" width="60" height="60" loading="lazy">
-  <span class="app-card__body">
-    <span class="app-card__name">{e(project['name'])}{badge}</span>
-    <span class="app-card__tag">{e(project['tagline'])}</span>
-    <span class="app-card__meta">{'<span>' + '</span><span>'.join(meta) + '</span>'}</span>
-  </span>
-</a>"""
+        meta.append("New · %s" % e(project["released"]))
+    meta_html = ""
+    for item in meta:
+        meta_html += "<span>%s</span>" % item
+
+    return """<li class="showcase__item" data-ownership="%(own)s" style="--tint:%(tint)s">
+  <span class="showcase__glow" aria-hidden="true"></span>
+  <a class="device" href="%(href)s" tabindex="-1" aria-hidden="true" style="--ratio:%(ratio)s">
+    <span class="device__screen"><span class="device__track">%(screens)s</span></span>
+%(dots)s
+  </a>
+  <span class="showcase__floor" aria-hidden="true"></span>
+  <a class="tile" href="%(href)s">
+    <img class="tile__icon" src="%(prefix)sassets/img/icons/%(slug)s.jpg" alt="" width="56" height="56" loading="lazy">
+    <span class="tile__body">
+      <span class="tile__name">%(name)s%(badge)s</span>
+      <span class="tile__tag">%(tagline)s</span>
+      <span class="tile__meta">%(meta)s</span>
+    </span>
+    <span class="tile__view">View</span>
+  </a>
+</li>""" % {
+        "own": e(project["ownership"]),
+        "tint": e(project.get("tint", "var(--accent)")),
+        "href": href,
+        "ratio": ratio,
+        "screens": screens,
+        "dots": dots,
+        "prefix": prefix,
+        "slug": slug,
+        "name": name,
+        "badge": badge,
+        "tagline": e(project["tagline"]),
+        "meta": meta_html,
+    }
+
+
+def work_filter():
+    """Filter pills for the showcase, with a count on each.
+
+    Rendered hidden: main.js reveals them, since without JS they could not
+    filter anything. A pill appears only when both kinds of app exist.
+    """
+    groups = [("all", "All", len(PROJECTS))]
+    for key, label in (("client", "Client work"), ("own", "My apps")):
+        count = sum(1 for p in PROJECTS if p["ownership"] == key)
+        if count:
+            groups.append((key, label, count))
+    if len(groups) < 3:
+        return ""
+    buttons = ""
+    for key, label, count in groups:
+        buttons += (
+            '<button type="button" class="work-filter__btn" data-filter="%s"'
+            ' aria-pressed="%s">%s<span>%d</span></button>'
+            % (key, "true" if key == "all" else "false", e(label), count)
+        )
+    return ('<div class="work-filter" role="group" aria-label="Filter apps"'
+            ' hidden>%s</div>' % buttons)
 
 
 def screenshots(slug):
@@ -794,7 +891,7 @@ def build_index():
         for s in SITE["stats"]
     )
 
-    cards = "\n".join(app_card(p, "") for p in PROJECTS)
+    cards = "\n".join(showcase_item(p, "") for p in PROJECTS)
 
     jobs = []
     for job in SITE["experience"]:
@@ -870,12 +967,14 @@ def build_index():
     <div class="wrap">
       <p class="eyebrow">Selected work</p>
       <h2>Shipped to the App Store</h2>
-      <p class="lead" style="margin-bottom:36px">
+      <p class="lead" style="margin-bottom:28px">
         Apps I built or led, from fitness and social/dating platforms used by millions to tools I designed and shipped on my own.
+        Each phone plays the app's real App Store screens. Open one for the full story.
       </p>
-      <div class="app-grid reveal">
+      {work_filter()}
+      <ul class="showcase reveal">
 {cards}
-      </div>
+      </ul>
     </div>
   </section>
 {testimonials_section()}{linkedin_section()}
