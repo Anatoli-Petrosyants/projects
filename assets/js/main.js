@@ -80,6 +80,71 @@
     scroller.scrollLeft = scroller.scrollWidth;
   });
 
+  /* ---- work showcase ---- */
+  /* Each phone steps through its screenshots while it is mostly on screen,
+     and pauses while the pointer is over its card. The screens after the first
+     wait in data-src until their phone first plays, so the home page does not
+     fetch every screenshot on load. Reduced motion keeps the first screen. */
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var phones = document.querySelectorAll(".showcase .device");
+  if (phones.length && !reduceMotion && "IntersectionObserver" in window) {
+    phones.forEach(function (phone) {
+      var track = phone.querySelector(".device__track");
+      var screens = track.querySelectorAll("img");
+      var dots = phone.querySelectorAll(".device__dots span");
+      if (screens.length < 2) return;
+      var item = phone.closest(".showcase__item");
+      var current = 0, timer = 0, visible = false, hovered = false, loaded = false;
+
+      function show(index) {
+        current = index % screens.length;
+        track.style.transform = "translateX(" + (-100 * current) + "%)";
+        dots.forEach(function (dot, i) { dot.classList.toggle("is-current", i === current); });
+      }
+      function update() {
+        var play = visible && !hovered && !document.hidden;
+        if (play && !loaded) {
+          loaded = true;
+          screens.forEach(function (img) {
+            if (img.dataset.src) { img.src = img.dataset.src; img.removeAttribute("data-src"); }
+          });
+        }
+        if (play && !timer) {
+          timer = window.setInterval(function () { show(current + 1); }, 2800);
+        } else if (!play && timer) {
+          window.clearInterval(timer);
+          timer = 0;
+        }
+      }
+
+      show(0);
+      new IntersectionObserver(function (entries) {
+        visible = entries[0].isIntersecting;
+        update();
+      }, { threshold: 0.45 }).observe(phone);
+      item.addEventListener("mouseenter", function () { hovered = true; update(); });
+      item.addEventListener("mouseleave", function () { hovered = false; update(); });
+      document.addEventListener("visibilitychange", update);
+    });
+  }
+
+  /* Filter pills: shown only here, since without JS they could not filter. */
+  var filter = document.querySelector(".work-filter");
+  if (filter) {
+    var filterButtons = filter.querySelectorAll("[data-filter]");
+    var showcaseItems = document.querySelectorAll(".showcase__item");
+    filter.hidden = false;
+    filterButtons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        var wanted = button.dataset.filter;
+        filterButtons.forEach(function (b) { b.setAttribute("aria-pressed", String(b === button)); });
+        showcaseItems.forEach(function (it) {
+          it.hidden = wanted !== "all" && it.dataset.ownership !== wanted;
+        });
+      });
+    });
+  }
+
   /* ---- screenshot lightbox ---- */
   /* A thumbnail is only 270px wide, so tapping one opens the same file in a
      modal <dialog> sized to the viewport, with the arrow keys and the on-screen

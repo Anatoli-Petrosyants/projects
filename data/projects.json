@@ -1,6 +1,7 @@
 [
   {
     "slug": "ifit",
+    "tint": "#1c63fd",
     "name": "iFIT Workouts",
     "tagline": "Immersive cardio and strength workouts, filmed across all seven continents.",
     "seller": "ICON Health & Fitness, Inc.",
@@ -32,6 +33,7 @@
   },
   {
     "slug": "iris",
+    "tint": "#6a60fb",
     "name": "iris Dating",
     "tagline": "AI-powered matchmaking that learns the faces and values you are drawn to.",
     "seller": "Ideal Match Inc",
@@ -67,6 +69,7 @@
   },
   {
     "slug": "fivepointfive",
+    "tint": "#f72259",
     "name": "FivePointFive: Breathwork",
     "tagline": "The first breathwork app built for athletes, with coached sessions and live heart rate.",
     "seller": "FivePointFive Movement Limited",
@@ -97,6 +100,7 @@
   },
   {
     "slug": "easy-voice-recorder",
+    "tint": "#249ef4",
     "name": "Easy Voice Recorder",
     "tagline": "A reliable, high-quality audio recorder with transcription and fast playback.",
     "seller": "Digipom Inc.",
@@ -127,6 +131,7 @@
   },
   {
     "slug": "easy-metronome",
+    "tint": "#7c20f9",
     "name": "Easy Metronome",
     "tagline": "A precise, customizable metronome for practice and live performance.",
     "seller": "Digipom Inc.",
@@ -156,6 +161,7 @@
   },
   {
     "slug": "luep",
+    "tint": "#dd913c",
     "name": "Luep",
     "tagline": "Channel-driven platform for organizations to manage and grow engaged members.",
     "seller": "Astonishing Technology LLC",
@@ -186,6 +192,7 @@
   },
   {
     "slug": "parcel-tracker",
+    "tint": "#3cddd1",
     "name": "Parcel Tracker - Mailroom",
     "tagline": "Log a parcel by pointing the camera at it. Computer vision does the rest.",
     "seller": "deepfinity ltd",
@@ -216,6 +223,7 @@
   },
   {
     "slug": "palettes-lab",
+    "tint": "#3c61dd",
     "name": "Palettes Lab",
     "tagline": "Turn any photo into a designer-ready color palette in seconds.",
     "seller": "Anatoli Petrosyants",
@@ -249,6 +257,7 @@
   },
   {
     "slug": "ctrltv",
+    "tint": "#dd3c4f",
     "name": "CtrlTV: Smart TV Remote",
     "tagline": "Lost your TV remote? Control Samsung, LG, Sony and Hisense from your iPhone.",
     "seller": "Anatoli Petrosyants",
@@ -280,6 +289,7 @@
   },
   {
     "slug": "deck",
+    "tint": "#ddb13c",
     "name": "Deck: Save Links & Bookmarks",
     "tagline": "Save a link in one tap, find it later. No account, no server, no subscription.",
     "seller": "Anatoli Petrosyants",
@@ -314,6 +324,7 @@
   },
   {
     "slug": "sizewise",
+    "tint": "#ddb73c",
     "name": "Sizewise: Ring Sizer & Finder",
     "tagline": "Find a ring size in seconds with nothing but an iPhone. No jeweler, no tape, no printable sizer.",
     "seller": "Anatoli Petrosyants",
