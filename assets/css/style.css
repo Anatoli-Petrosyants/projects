@@ -324,12 +324,10 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: none; }
 .showcase__floor {
   width: 46%; height: 12px; margin-top: 22px; border-radius: 50%;
   background: var(--text); opacity: .12; filter: blur(8px);
-  transition: width .7s ease, opacity .7s ease;
 }
 @media (hover: hover) {
   .showcase__item:hover .showcase__glow { opacity: calc(var(--glow) * 2); }
-  .showcase__item:hover .device { transform: translateY(-12px) rotate(-2deg); }
-  .showcase__item:hover .showcase__floor { width: 36%; opacity: .07; }
+  .showcase__item:hover .device { transform: scale(1.04); }
 }
 
 .tile {
