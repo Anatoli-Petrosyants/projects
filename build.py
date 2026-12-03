@@ -408,18 +408,18 @@ def showcase_item(project, prefix):
     return """<li class="showcase__item" data-ownership="%(own)s" style="--tint:%(tint)s">
   <span class="showcase__glow" aria-hidden="true"></span>
   <a class="device" href="%(href)s" tabindex="-1" aria-hidden="true">
-    <span class="device__screen"><span class="device__track">%(screens)s</span></span>
+    <span class="device__bezel"><span class="device__screen"><span class="device__track">%(screens)s</span></span></span>
+    <span class="device__island"></span>
 %(dots)s
   </a>
   <span class="showcase__floor" aria-hidden="true"></span>
   <a class="tile" href="%(href)s">
-    <img class="tile__icon" src="%(prefix)sassets/img/icons/%(slug)s.jpg" alt="" width="56" height="56" loading="lazy">
+    <img class="tile__icon" src="%(prefix)sassets/img/icons/%(slug)s.jpg" alt="" width="64" height="64" loading="lazy">
     <span class="tile__body">
       <span class="tile__name">%(name)s%(badge)s</span>
       <span class="tile__tag">%(tagline)s</span>
       <span class="tile__meta">%(meta)s</span>
     </span>
-    <span class="tile__view">View</span>
   </a>
 </li>""" % {
         "own": e(project["ownership"]),
