@@ -303,7 +303,7 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: none; }
      a black bezel inside it, side buttons as pseudo-elements and a Dynamic
      Island over the screen. Sizes are in em off the phone's width, so the
      buttons and island scale with it. */
-  --w: min(232px, 66vw);
+  --w: min(268px, 74vw);
   position: relative; display: block; width: var(--w);
   font-size: calc(var(--w) / 23.2);
   padding: .32em; border-radius: 4.6em;
@@ -357,16 +357,16 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: none; }
 }
 
 .tile {
-  margin-top: 14px; width: 100%; max-width: 340px;
+  margin-top: 16px; width: 100%; max-width: 360px;
   display: flex; align-items: center; gap: 12px; color: inherit;
   padding: 8px; border-radius: var(--radius); transition: background .18s ease;
 }
 .tile:hover { text-decoration: none; background: var(--bg-elev); }
-.tile__icon { width: 56px; height: 56px; flex: none; border-radius: 13px; border: 1px solid var(--border); object-fit: cover; }
+.tile__icon { width: 64px; height: 64px; flex: none; border-radius: 15px; border: 1px solid var(--border); object-fit: cover; }
 .tile__body { flex: 1; min-width: 0; display: block; }
 .tile__name {
   display: flex; align-items: center; gap: 8px;
-  font-weight: 600; letter-spacing: -.015em; line-height: 1.25;
+  font-size: 1.06rem; font-weight: 600; letter-spacing: -.015em; line-height: 1.25;
 }
 .tile__name .badge { font-size: .6rem; padding: 2px 7px; flex: none; }
 .tile__tag {

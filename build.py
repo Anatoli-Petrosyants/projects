@@ -414,7 +414,7 @@ def showcase_item(project, prefix):
   </a>
   <span class="showcase__floor" aria-hidden="true"></span>
   <a class="tile" href="%(href)s">
-    <img class="tile__icon" src="%(prefix)sassets/img/icons/%(slug)s.jpg" alt="" width="56" height="56" loading="lazy">
+    <img class="tile__icon" src="%(prefix)sassets/img/icons/%(slug)s.jpg" alt="" width="64" height="64" loading="lazy">
     <span class="tile__body">
       <span class="tile__name">%(name)s%(badge)s</span>
       <span class="tile__tag">%(tagline)s</span>
