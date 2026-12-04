@@ -1,0 +1,43 @@
+[
+  {
+    "slug": "oracle-cobrowse",
+    "name": "Oracle Cobrowse",
+    "kicker": "Platform & SDK work",
+    "lineage": "LiveLOOK → Oracle · 2014 — 2022",
+    "tagline": "Real-time screen sharing between support agents and customers, from LiveLOOK through Oracle Service Cloud.",
+    "description": "How I worked on the LiveLOOK screen-sharing SDK, then returned to the same technology at Oracle as a Senior Principal Application Engineer.",
+    "facts": [
+      ["Role", "iOS Developer → Senior Principal Application Engineer"],
+      ["Worked on", "2014 — 2015, 2018 — 2022"],
+      ["Product", "Oracle Cobrowse (Oracle Service Cloud)"],
+      ["Clients", "Bank of America, Motorola, Toyota"],
+      ["Status", "Retired by Oracle, 2023"]
+    ],
+    "story": [
+      "LiveLOOK built real-time co-browse and screen-sharing technology. A support or sales agent and a customer see the same screen, so the agent can guide the customer visually instead of describing where to tap.",
+      "I joined LiveLOOK in 2014 to work on its SDK. The work tied in with my Master's specialization: I optimized the image-difference detection that finds what changed on screen, and added annotations, remote pointers and more.",
+      "Oracle announced its acquisition of LiveLOOK in June 2014 and made the co-browse technology part of Oracle Service Cloud, where it became Oracle Cobrowse.",
+      "In 2018 I came back to the same technology at Oracle as a Senior Principal Application Engineer, developing and maintaining the screen-sharing SDK. Sockets and multithreading kept sharing smooth and efficient, even on mobile devices. I integrated the SDK with internal demo apps and worked with major clients, including Bank of America, Motorola and Toyota, on their integrations.",
+      "Oracle deprecated Cobrowse in December 2022 and it reached end of life in December 2023."
+    ],
+    "contributions": [
+      "Optimized image-difference detection in the LiveLOOK SDK.",
+      "Added annotations, remote pointers and more.",
+      "Developed and maintained Oracle's screen-sharing SDK, used across diverse apps and services.",
+      "Used sockets and multithreading to keep screen sharing smooth, even on mobile devices.",
+      "Integrated the SDK with internal demo apps and with clients including Bank of America, Motorola and Toyota.",
+      "Troubleshot complex issues and optimized the SDK for scalability and performance."
+    ],
+    "tech": ["Objective-C", "Swift", "WebSockets", "WebRTC", "Multithreading", "Image diffing"],
+    "sources": [
+      {
+        "label": "Oracle Buys LiveLOOK (Oracle press release, June 20, 2014)",
+        "url": "https://investor.oracle.com/investor-news/news-details/2014/Oracle-Buys-LiveLOOK/default.aspx"
+      },
+      {
+        "label": "Oracle Cobrowse Deprecation and EOL (Oracle support)",
+        "url": "https://cx.rightnow.com/app/answers/detail/a_id/12454/~/oracle-cobrowse-deprecation-and-eol"
+      }
+    ]
+  }
+]

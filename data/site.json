@@ -102,7 +102,8 @@
         "Used sockets and multithreading to keep screen sharing smooth, even on mobile devices.",
         "Integrated the SDK with internal demo apps and with clients including Bank of America, Motorola and Toyota.",
         "Troubleshot complex issues and optimized the SDK for scalability and performance."
-      ]
+      ],
+      "caseStudy": "oracle-cobrowse"
     },
     {
       "company": "Rentecarlo",
@@ -123,7 +124,8 @@
         "Optimized image difference detection in the SDK, tied to my Master's specialization.",
         "Added annotations, remote pointers and more.",
         "The company was acquired by Oracle and integrated into its cloud solutions."
-      ]
+      ],
+      "caseStudy": "oracle-cobrowse"
     },
     {
       "company": "Sourcio CJSC",

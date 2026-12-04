@@ -45,7 +45,16 @@ Three layers:
    calendar. Optional: `build.py` drops the home page's activity section when
    the file is absent rather than failing. There is no committed script that
    writes it; see "Refreshing the contribution graph" below.
-4. **`build.py`** — templates as Python functions. `head()`, `header()`,
+4. **`data/case_studies.json`** — work with no App Store listing of its own,
+   such as an SDK that ships inside other companies' apps. Optional: without it
+   `build.py` drops the home page's "Platform & SDK work" section. A case
+   study's slug owns only `projects/<slug>.html`. It has no icon, screenshots or
+   collage, so it stays out of `projects.json` and `fetch_screenshots.py` never
+   sees it. The page uses line art from `screen_share_art()`, not product
+   screenshots or logos, and lists `sources` for any dated claim. An experience
+   entry in `site.json` links to one with `"caseStudy": "<slug>"`. `"project"`
+   links to an app page.
+5. **`build.py`** — templates as Python functions. `head()`, `header()`,
    `footer()` build shared chrome; `build_index()`, `build_project()`,
    `build_contact_redirect()`, `build_404()` build pages; `build_sitemap()` writes
    `sitemap.xml` and `robots.txt`.
@@ -91,7 +100,8 @@ page builders:
 - The hero portrait is the LCP element: it is preloaded and marked
   `fetchpriority="high"`, and must not be given `loading="lazy"`.
 - JSON-LD goes through `ld()`. The home page emits `Person`, `WebSite` and an
-  `ItemList`; project pages emit `SoftwareApplication` and a `BreadcrumbList`.
+  `ItemList`; project pages emit `SoftwareApplication` and a `BreadcrumbList`; case-study
+  pages emit an `Article` and a `BreadcrumbList`.
   Validate changes at https://validator.schema.org/.
 
 ### Styling

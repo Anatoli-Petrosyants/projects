@@ -756,6 +756,60 @@ html.is-lightbox-open, html.is-lightbox-open body { overflow: hidden; }
 .project-nav a { font-size: .95rem; color: var(--text-dim); }
 .project-nav a:hover { color: var(--text); text-decoration: none; }
 
+/* ---------- platform & SDK work ---------- */
+/* Open layout like the rest of the page: a hairline on top, no panel. The
+   whole card is one link; the art zooms on hover the way the phones do. */
+.platform-card {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  gap: 48px; align-items: center; color: inherit;
+  padding-top: 28px; border-top: 1px solid var(--border);
+}
+.platform-card:hover { text-decoration: none; }
+.platform-card:focus-visible { outline-offset: 8px; border-radius: var(--radius-sm); }
+.platform-card__body { display: block; min-width: 0; }
+.platform-card__kicker {
+  display: block; margin-bottom: 10px;
+  font-family: var(--mono); font-size: .74rem; letter-spacing: .04em; color: var(--text-faint);
+}
+.platform-card__name {
+  display: block; color: var(--text);
+  font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 600; letter-spacing: -.025em; line-height: 1.15;
+}
+.platform-card__tag { display: block; margin-top: 10px; max-width: 52ch; color: var(--text-dim); }
+.platform-card .chips { margin-top: 18px; }
+.platform-card__more { display: inline-block; margin-top: 22px; color: var(--accent); font-weight: 600; font-size: .95rem; }
+.platform-card:hover .platform-card__more { text-decoration: underline; }
+.platform-card__art {
+  display: block; color: var(--text-dim);
+  transition: transform .7s cubic-bezier(.16, 1, .3, 1);
+}
+@media (hover: hover) { .platform-card:hover .platform-card__art { transform: scale(1.03); } }
+@media (max-width: 760px) {
+  .platform-card { grid-template-columns: 1fr; gap: 24px; }
+  .platform-card__art { order: -1; max-width: 420px; }
+}
+
+/* line art: theme tokens only, so it needs no colours of its own */
+.screen-art { display: block; width: 100%; height: auto; overflow: visible; }
+.screen-art .scr { fill: var(--bg-elev); }
+.screen-art .ln { fill: none; stroke: currentColor; stroke-width: 1.5; }
+.screen-art .scr.ln { fill: var(--bg-elev); }
+.screen-art .ui { fill: currentColor; opacity: .2; }
+.screen-art .acc { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; }
+.screen-art .acc-fill { fill: var(--accent); }
+.screen-art .live { stroke-dasharray: 3 6; animation: screen-art-flow 1.4s linear infinite; }
+@keyframes screen-art-flow { to { stroke-dashoffset: -18; } }
+@media (prefers-reduced-motion: reduce) { .screen-art .live { animation: none; } }
+
+.case-hero { align-items: center; }
+.case-hero__art { flex: 0 1 340px; min-width: 240px; color: var(--text-dim); }
+.case-hero__lineage {
+  margin-top: 14px; font-family: var(--mono); font-size: .8rem;
+  letter-spacing: .04em; color: var(--text-faint);
+}
+.case-sources { margin-bottom: 36px; }
+.case-sources ul { list-style: none; padding: 0; display: grid; gap: 8px; font-size: .9rem; }
+
 /* ---------- contact form ---------- */
 .contact-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 40px; }
 @media (max-width: 800px) { .contact-grid { grid-template-columns: 1fr; } }

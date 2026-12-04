@@ -47,6 +47,17 @@ TESTIMONIALS = (
     else None
 )
 
+# Work that never shipped as an App Store app of its own, such as an SDK inside
+# other companies' apps. Optional: without the file the home page drops the
+# section. Each slug owns only projects/<slug>.html -- no icon, screenshots or
+# collage -- so fetch_screenshots.py never sees these.
+CASE_STUDIES_PATH = DATA / "case_studies.json"
+CASE_STUDIES = (
+    json.loads(CASE_STUDIES_PATH.read_text(encoding="utf-8"))
+    if CASE_STUDIES_PATH.exists()
+    else []
+)
+
 # Recommendations copied by hand from the LinkedIn profile. LinkedIn serves
 # signed-out clients an auth wall, so there is nothing to scrape. Optional like
 # the files above: without it the home page drops the section.
@@ -458,6 +469,104 @@ def work_filter():
         )
     return ('<div class="work-filter" role="group" aria-label="Filter apps"'
             ' hidden>%s</div>' % buttons)
+
+
+def facts_html(pairs):
+    """The open row of label/value facts at the top of a project page."""
+    html = ""
+    for label, value in pairs:
+        html += (
+            '<div class="fact"><div class="fact__label">%s</div>'
+            '<div class="fact__value">%s</div></div>' % (e(label), e(value))
+        )
+    return html
+
+
+def screen_share_art():
+    """An agent's laptop and a customer's phone sharing one screen.
+
+    Original line art, drawn rather than borrowed, so a case study needs no
+    product screenshots or logos. Colours come from classes in style.css that
+    read the theme tokens, so it follows light and dark like everything else.
+    The laptop shows the agent's console beside a mirror of the phone, and the
+    agent's pointer and annotation appear on both.
+    """
+    return (
+        '<svg class="screen-art" viewBox="0 0 360 230" width="360" height="230"'
+        ' aria-hidden="true" focusable="false">'
+        # laptop
+        '<rect class="scr ln" x="14" y="20" width="200" height="130" rx="10"/>'
+        '<rect class="scr ln" x="4" y="150" width="220" height="9" rx="4.5"/>'
+        '<rect class="ui" x="28" y="36" width="60" height="8" rx="4"/>'
+        '<rect class="ui" x="28" y="56" width="92" height="8" rx="4"/>'
+        '<rect class="ui" x="28" y="72" width="76" height="8" rx="4"/>'
+        '<rect class="ui" x="28" y="88" width="88" height="8" rx="4"/>'
+        '<circle class="ui" cx="38" cy="122" r="10"/>'
+        '<rect class="ui" x="54" y="118" width="56" height="8" rx="4"/>'
+        # the customer's screen, mirrored on the agent's laptop
+        '<rect class="ln" x="136" y="30" width="62" height="110" rx="10"/>'
+        '<rect class="ui" x="144" y="42" width="46" height="24" rx="4"/>'
+        '<rect class="ui" x="144" y="74" width="34" height="6" rx="3"/>'
+        '<rect class="ui" x="144" y="86" width="42" height="6" rx="3"/>'
+        '<rect class="ui" x="144" y="98" width="28" height="6" rx="3"/>'
+        '<rect class="ui" x="144" y="118" width="46" height="11" rx="5.5"/>'
+        '<ellipse class="acc" cx="167" cy="123.5" rx="29" ry="10" transform="rotate(-4 167 123.5)"/>'
+        # the live connection
+        '<path class="acc live" d="M214 96 C 238 96, 240 122, 262 122"/>'
+        '<circle class="acc-fill" cx="238" cy="109" r="3"/>'
+        # phone
+        '<rect class="scr ln" x="262" y="34" width="92" height="184" rx="18"/>'
+        '<rect class="ui" x="290" y="43" width="36" height="7" rx="3.5"/>'
+        '<rect class="ui" x="274" y="62" width="68" height="38" rx="7"/>'
+        '<rect class="ui" x="274" y="110" width="52" height="8" rx="4"/>'
+        '<rect class="ui" x="274" y="126" width="64" height="8" rx="4"/>'
+        '<rect class="ui" x="274" y="142" width="44" height="8" rx="4"/>'
+        '<rect class="ui" x="274" y="184" width="68" height="18" rx="9"/>'
+        '<ellipse class="acc" cx="308" cy="193" rx="44" ry="15" transform="rotate(-4 308 193)"/>'
+        '<path class="acc-fill" d="M334 160 v19 l5 -5 l4.5 8.5 l3.2 -1.6 l-4.5 -8.3 h7 z"/>'
+        '</svg>'
+    )
+
+
+def case_study_card(study, prefix):
+    """The home page card for one case study: text beside the line art."""
+    chips = ""
+    for item in study["tech"][:4]:
+        chips += '<span class="chip">%s</span>' % e(item)
+    return (
+        '<a class="platform-card reveal" href="%sprojects/%s.html">'
+        '<span class="platform-card__body">'
+        '<span class="platform-card__kicker">%s</span>'
+        '<span class="platform-card__name">%s</span>'
+        '<span class="platform-card__tag">%s</span>'
+        '<span class="chips">%s</span>'
+        '<span class="platform-card__more">Read the case study &rarr;</span>'
+        '</span>'
+        '<span class="platform-card__art">%s</span>'
+        '</a>'
+        % (prefix, e(study["slug"]), e(study["lineage"]), e(study["name"]),
+           e(study["tagline"]), chips, screen_share_art())
+    )
+
+
+def platform_section():
+    """Work that lives inside other companies' apps rather than in the store."""
+    if not CASE_STUDIES:
+        return ""
+    cards = ""
+    for study in CASE_STUDIES:
+        cards += case_study_card(study, "")
+    return """
+  <section class="section" id="platform">
+    <div class="wrap">
+      <p class="eyebrow">Platform &amp; SDK work</p>
+      <h2>Behind other companies' apps</h2>
+      <p class="lead" style="margin-bottom:32px">
+        Not everything I build ships as an app of its own. Some of it is the SDK inside other companies' apps.
+      </p>
+      %s
+    </div>
+  </section>""" % cards
 
 
 def screenshots(slug):
@@ -899,6 +1008,8 @@ def build_index():
         link = ""
         if job.get("project"):
             link = (f' · <a href="projects/{e(job["project"])}.html">view the app</a>')
+        if job.get("caseStudy"):
+            link += ' · <a href="projects/%s.html">read the case study</a>' % e(job["caseStudy"])
         jobs.append(f"""<article class="job">
   <div class="job__period">{e(job['period'])}</div>
   <div>
@@ -976,7 +1087,7 @@ def build_index():
       </ul>
     </div>
   </section>
-{testimonials_section()}{linkedin_section()}
+{platform_section()}{testimonials_section()}{linkedin_section()}
   <section class="section" id="skills">
     <div class="wrap">
       <p class="eyebrow">Toolkit</p>
@@ -1079,11 +1190,7 @@ def build_project(index, project):
     if project.get("period"):
         facts.insert(1, ("Worked on", project["period"]))
 
-    facts_html = "".join(
-        f'<div class="fact"><div class="fact__label">{e(label)}</div>'
-        f'<div class="fact__value">{e(value)}</div></div>'
-        for label, value in facts
-    )
+    facts_row = facts_html(facts)
 
     about = "".join(f"<p>{e(p)}</p>" for p in project["about"])
     contributions = "".join(f"<li>{e(c)}</li>" for c in project["contributions"])
@@ -1178,7 +1285,7 @@ def build_project(index, project):
         </div>
       </div>
 
-      <div class="facts reveal">{facts_html}</div>
+      <div class="facts reveal">{facts_row}</div>
     </div>
   </section>
 
@@ -1229,6 +1336,139 @@ def build_project(index, project):
 
     PROJECT_DIR.mkdir(exist_ok=True)
     (PROJECT_DIR / f"{slug}.html").write_text(page, encoding="utf-8")
+
+
+def build_case_study(study):
+    """A case-study page for work with no App Store listing of its own.
+
+    The same chrome and building blocks as a project page -- back link, open
+    facts row, prose, bullets, chips -- with the line art where the app icon
+    would be, no store button, and a list of sources for the dated facts.
+    """
+    prefix = "../"
+    slug = study["slug"]
+    page_url = "%s/projects/%s.html" % (BASE_URL, slug)
+
+    story = ""
+    for paragraph in study["story"]:
+        story += "<p>%s</p>" % e(paragraph)
+    contributions = ""
+    for item in study["contributions"]:
+        contributions += "<li>%s</li>" % e(item)
+    tech = ""
+    for item in study["tech"]:
+        tech += '<span class="chip">%s</span>' % e(item)
+    sources = ""
+    for source in study.get("sources", []):
+        sources += '<li><a href="%s" rel="noopener" target="_blank">%s</a></li>' % (
+            e(source["url"]), e(source["label"]))
+    sources_html = ""
+    if sources:
+        sources_html = (
+            '<div class="case-sources"><p class="eyebrow">Sources</p>'
+            '<ul>%s</ul></div>' % sources
+        )
+
+    article = {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "%s case study" % study["name"],
+        "description": study["description"],
+        "url": page_url,
+        "mainEntityOfPage": page_url,
+        "image": BASE_URL + "/assets/img/profile.jpg",
+        "author": PERSON_REF,
+        "about": {
+            "@type": "SoftwareApplication",
+            "name": study["name"],
+            "applicationCategory": "BusinessApplication",
+            "publisher": {"@type": "Organization", "name": "Oracle"},
+        },
+    }
+    breadcrumbs = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE_URL + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Platform & SDK work",
+             "item": BASE_URL + "/#platform"},
+            {"@type": "ListItem", "position": 3, "name": study["name"], "item": page_url},
+        ],
+    }
+
+    body = """%(header)s
+<main id="main">
+  <section class="section" style="padding-bottom:0">
+    <div class="wrap">
+      <a class="back-link" href="%(prefix)sindex.html#platform">%(arrow)sPlatform &amp; SDK work</a>
+
+      <div class="project-hero case-hero">
+        <div class="project-hero__body">
+          <p class="eyebrow" style="margin-bottom:10px"><span class="badge badge--neutral">%(kicker)s</span></p>
+          <h1>%(name)s</h1>
+          <p class="lead">%(tagline)s</p>
+          <p class="case-hero__lineage">%(lineage)s</p>
+        </div>
+        <div class="case-hero__art">%(art)s</div>
+      </div>
+
+      <div class="facts reveal">%(facts)s</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:48px">
+      <div>
+        <p class="eyebrow">The story</p>
+        <div class="prose">%(story)s</div>
+      </div>
+      <div>
+        <p class="eyebrow">What I did</p>
+        <ul class="bullets">%(contributions)s</ul>
+        <p class="eyebrow" style="margin-top:32px">Tech</p>
+        <div class="chips">%(tech)s</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-bottom:64px">
+    %(sources)s
+    <div class="project-nav">
+      <a href="%(prefix)sindex.html#work">&larr; App Store work</a>
+      <a href="%(prefix)sindex.html#experience">Experience &rarr;</a>
+    </div>
+  </section>
+</main>
+%(schema)s
+%(footer)s""" % {
+        "header": header(prefix, ""),
+        "prefix": prefix,
+        "arrow": ICONS["arrow-left"],
+        "kicker": e(study["kicker"]),
+        "name": e(study["name"]),
+        "tagline": e(study["tagline"]),
+        "lineage": e(study["lineage"]),
+        "art": screen_share_art(),
+        "facts": facts_html(study["facts"]),
+        "story": story,
+        "contributions": contributions,
+        "tech": tech,
+        "sources": sources_html,
+        "schema": ld(article) + ld(breadcrumbs),
+        "footer": footer(prefix),
+    }
+
+    page = head(
+        "%s case study · %s" % (study["name"], SITE["name"]),
+        study["description"],
+        prefix,
+        "projects/%s.html" % slug,
+        og_image_alt="Portrait of %s" % SITE["name"],
+        og_type="article",
+    ) + body
+
+    PROJECT_DIR.mkdir(exist_ok=True)
+    (PROJECT_DIR / ("%s.html" % slug)).write_text(page, encoding="utf-8")
 
 
 # --------------------------------------------------------------------------
@@ -1555,6 +1795,7 @@ def build_404():
 def build_sitemap():
     urls = [("", "1.0", "monthly")]
     urls += [(f"projects/{p['slug']}.html", "0.8", "monthly") for p in PROJECTS]
+    urls += [("projects/%s.html" % c["slug"], "0.7", "yearly") for c in CASE_STUDIES]
     urls += [("privacy/", "0.4", "yearly")]
     urls += [(f"privacy/{p['slug']}.html", "0.4", "yearly") for p in POLICIES]
 
@@ -1594,6 +1835,8 @@ def main():
     build_contact_redirect()
     for index, project in enumerate(PROJECTS):
         build_project(index, project)
+    for study in CASE_STUDIES:
+        build_case_study(study)
     for policy in POLICIES:
         build_privacy(policy)
     build_privacy_index()
@@ -1601,6 +1844,7 @@ def main():
     build_sitemap()
     build_cname()
     print(f"built: index.html, contact.html (redirect), 404.html, {len(PROJECTS)} project pages, "
+          f"{len(CASE_STUDIES)} case study page(s), "
           f"{len(POLICIES)} privacy pages + hub, sitemap.xml, robots.txt, CNAME")
 
 
