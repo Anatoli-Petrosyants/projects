@@ -899,6 +899,10 @@ def build_index():
         link = ""
         if job.get("project"):
             link = (f' · <a href="projects/{e(job["project"])}.html">view the app</a>')
+        elif job.get("url"):
+            # No app page for this role, so link out to the product itself.
+            link = (' · <a href="%s" rel="noopener" target="_blank">view the job</a>'
+                    % e(job["url"]))
         jobs.append(f"""<article class="job">
   <div class="job__period">{e(job['period'])}</div>
   <div>
