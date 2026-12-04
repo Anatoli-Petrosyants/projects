@@ -297,7 +297,7 @@ def person_schema():
         "image": BASE_URL + "/assets/img/profile.jpg",
         "sameAs": [SITE["links"]["linkedin"], SITE["links"]["github"], SITE["links"]["upwork"]],
         "knowsAbout": [
-            "iOS development", "Swift", "SwiftUI", "UIKit", "Combine",
+            "Mobile app development", "iOS development", "Swift", "Objective-C", "SwiftUI", "UIKit", "Combine",
             "The Composable Architecture", "HealthKit", "watchOS", "App Store release",
         ],
         "alumniOf": [
@@ -988,7 +988,7 @@ def build_index():
   <section class="section" id="experience">
     <div class="wrap">
       <p class="eyebrow">Experience</p>
-      <h2>Fourteen years of iOS</h2>
+      <h2>Fourteen years of mobile</h2>
       <div class="timeline" style="margin-top:32px">
         {''.join(jobs)}
       </div>
@@ -1005,6 +1005,10 @@ def build_index():
           <h3>Off the keyboard</h3>
           <p class="muted">{e(SITE['hobbies'])}</p>
         </div>
+        <div class="card">
+          <h3>Languages</h3>
+          <p class="muted">{e(SITE['languages'])}</p>
+        </div>
       </div>
     </div>
   </section>
@@ -1014,7 +1018,7 @@ def build_index():
       <p class="eyebrow">Open to work</p>
       <h2>Let's build something great.</h2>
       <p class="lead" style="margin-bottom:44px">
-        Available for iOS contract and full-time roles. The fastest way to reach me is email.
+        Available for mobile contract and full-time roles. The fastest way to reach me is email.
       </p>
 
       <div class="contact-grid">

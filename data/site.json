@@ -1,7 +1,7 @@
 {
   "name": "Anatoli Petrosyants",
   "role": "Mobile Developer",
-  "tagline": "Product-oriented iOS developer building high-performance, well-architected Apple apps since 2012.",
+  "tagline": "Product-oriented mobile developer building, launching and maintaining high-quality, well-architected apps since 2012.",
   "email": "tolik.petrosyants@gmail.com",
   "phone": "+37455399767",
   "phoneDisplay": "+374 55 399767",
@@ -18,33 +18,39 @@
   "stats": [
     {
       "value": "14+",
-      "label": "Years building iOS"
+      "label": "Years in mobile"
     },
     {
       "value": "30+",
       "label": "Production apps"
     },
     {
-      "value": "2M+",
+      "value": "6M+",
       "label": "Users reached"
     },
     {
-      "value": "2012",
-      "label": "Shipping since"
+      "value": "4.7★",
+      "label": "Avg. rating, 95K+ ratings"
     }
   ],
   "skills": {
     "Architecture": [
       "TCA",
       "MVVM",
+      "VIPER",
+      "VIP",
+      "MVI",
+      "MVP",
       "Clean Architecture",
       "Modular / SPM"
     ],
     "Apple platforms": [
       "Swift",
+      "Objective-C",
       "SwiftUI",
       "UIKit",
       "Combine",
+      "RxSwift",
       "Swift Concurrency",
       "HealthKit",
       "WatchConnectivity",
@@ -68,7 +74,7 @@
       "points": [
         "Contributed to the iFIT fitness platform's Apple Watch app using WatchConnectivity.",
         "Built heart rate collection and live workout session flows with HealthKit.",
-        "Supported 10,000+ on-demand workouts across cardio, strength, cycling, yoga and HIIT.",
+        "Supported 10,000+ on-demand workouts across cardio, strength, cycling, yoga, HIIT and more.",
         "Platform filmed across all seven continents, used by millions worldwide."
       ],
       "project": "ifit"
@@ -78,11 +84,11 @@
       "title": "iOS Developer / Team Lead",
       "period": "May 2022 — May 2025",
       "points": [
-        "Led the iOS team for the AI-powered dating app iris.",
-        "Migrated a UIKit + RxSwift + MVVM codebase to SwiftUI + TCA.",
-        "Developed an AI training model to improve user engagement.",
+        "Led the iOS team at IdealMatch Inc. building the AI-powered dating app iris.",
+        "Migrated the codebase from UIKit, RxSwift and MVVM to SwiftUI and TCA.",
         "Implemented real-time chat with Twilio.",
         "Integrated A/B testing and analytics.",
+        "Contributed to an AI training model that improved user engagement.",
         "Featured by TechCrunch and Forbes; 2M+ downloads."
       ],
       "project": "iris"
@@ -92,10 +98,10 @@
       "title": "Senior Principal Application Engineer",
       "period": "Nov 2018 — May 2022",
       "points": [
-        "Developed and maintained a screen-sharing SDK.",
-        "Worked with sockets, multithreading and low-level optimizations.",
-        "Integrated the SDK with clients including Bank of America, Motorola and Toyota.",
-        "Improved performance and scalability."
+        "Developed and maintained a screen-sharing SDK used across diverse apps and services.",
+        "Used sockets and multithreading to keep screen sharing smooth, even on mobile devices.",
+        "Integrated the SDK with internal demo apps and with clients including Bank of America, Motorola and Toyota.",
+        "Troubleshot complex issues and optimized the SDK for scalability and performance."
       ]
     },
     {
@@ -103,10 +109,10 @@
       "title": "iOS Developer",
       "period": "Dec 2015 — Dec 2017",
       "points": [
-        "Developed the Rentecarlo iOS application.",
+        "Developed and enhanced the Rentecarlo iOS app for renting cars directly from local owners.",
+        "Optimized app performance and built custom UI elements.",
         "Integrated Stripe payments.",
-        "Built custom UI components.",
-        "Added iPad layout support and improved performance."
+        "Added iPad layouts and new features to improve the user experience."
       ]
     },
     {
@@ -114,9 +120,9 @@
       "title": "iOS Developer",
       "period": "Apr 2014 — Dec 2015",
       "points": [
-        "Optimized image difference detection.",
+        "Optimized image difference detection in the SDK, tied to my Master's specialization.",
         "Added annotations, remote pointers and more.",
-        "Company later acquired by Oracle."
+        "The company was acquired by Oracle and integrated into its cloud solutions."
       ]
     },
     {
@@ -124,9 +130,9 @@
       "title": "iOS & JavaScript Developer",
       "period": "Apr 2012 — Apr 2014",
       "points": [
-        "Built mobile ad templates for Google DFP.",
-        "Joined a healthcare startup team.",
-        "Delivered 8 mobile apps focused on eye care."
+        "Started as a front-end developer building mobile ad templates for Google DoubleClick for Publishers (DFP).",
+        "Moved into iOS when the company launched a healthcare startup.",
+        "Shipped 8 mobile apps focused on eye care."
       ]
     }
   ],
@@ -142,5 +148,6 @@
       "period": "2005 — 2009"
     }
   ],
-  "hobbies": "Hiking, FPV drones and triathlon: running, cycling and swimming. Completed a Full Ironman and climbed Mount Ararat (5,135 m)."
+  "hobbies": "Hiking, FPV drones and triathlon: running, swimming and cycling. Climbed Mount Ararat (5,135 m) and completed a Full Ironman.",
+  "languages": "Armenian (native), English and Russian (proficient)."
 }
