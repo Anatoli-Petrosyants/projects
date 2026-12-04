@@ -1,9 +1,9 @@
 {
   "user": "Anatoli-Petrosyants",
-  "total": 2759,
+  "total": 2825,
   "from": "2025-11-30",
-  "to": "2026-12-01",
-  "fetched": "2026-12-01",
+  "to": "2026-12-04",
+  "fetched": "2026-12-04",
   "months": [
     {
       "label": "November",
@@ -1996,12 +1996,24 @@
       },
       {
         "date": "2026-12-01",
-        "level": 0,
-        "count": 0
+        "level": 1,
+        "count": 9
       },
-      null,
-      null,
-      null,
+      {
+        "date": "2026-12-02",
+        "level": 1,
+        "count": 4
+      },
+      {
+        "date": "2026-12-03",
+        "level": 4,
+        "count": 50
+      },
+      {
+        "date": "2026-12-04",
+        "level": 1,
+        "count": 3
+      },
       null
     ]
   ]
