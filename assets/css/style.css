@@ -283,31 +283,38 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: none; }
 .work-filter__btn:hover { color: var(--text); border-color: var(--border-strong); }
 .work-filter__btn[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
 
-/* --w is the phone's width; the phone and the tile both read it. On wide
-   screens the columns share the content width (1fr) with a fixed gap, and
-   each item is a size container, so the phone fills its column: the first
-   phone starts on the content's left edge and the last ends on its right
-   edge, flush with the stats and graph above. Narrower screens cap the
-   phone at 250px. */
+/* --w is the phone's width; the phone and the tile both read it. The columns
+   share the content width (1fr) with a fixed gap, and each item is a size
+   container, so the phone fills its column at every width: the outer phones
+   sit flush with the content edges, like the stats and graph above. Two
+   columns on phones, three on tablets, four on desktop. */
 .showcase {
-  --w: min(250px, 70vw);
   list-style: none; padding: 0 0 48px;
-  display: grid; grid-template-columns: var(--w); justify-content: center;
-  gap: 88px 40px;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px 20px;
 }
+.showcase__item { container-type: inline-size; --w: 100cqw; }
 @media (min-width: 640px) {
-  .showcase { --w: min(250px, calc((100vw - 88px) / 2)); grid-template-columns: repeat(2, var(--w)); justify-content: space-between; }
-}
-@media (min-width: 860px) {
-  .showcase { grid-template-columns: repeat(3, minmax(0, 1fr)); justify-content: stretch; }
-  .showcase__item { container-type: inline-size; --w: 100cqw; }
+  .showcase { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 72px 32px; }
 }
 @media (min-width: 1000px) {
-  .showcase { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 80px; }
-  /* four columns are narrow: a smaller icon leaves the name and tagline room */
+  .showcase { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 80px 40px; }
+}
+/* narrow columns: a smaller icon leaves the name and tagline room */
+@media (min-width: 1000px) {
   .showcase .tile { gap: 10px; }
   .showcase .tile__icon { width: 52px; height: 52px; border-radius: 12px; }
   .showcase .tile__name { font-size: 1rem; }
+}
+/* two columns on a phone leave about 165px a column: the tile stacks the
+   icon over the text and drops to smaller type */
+@media (max-width: 639px) {
+  .showcase .tile { flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 10px; }
+  .showcase .tile__icon { width: 40px; height: 40px; border-radius: 10px; }
+  .showcase .tile__name { font-size: .92rem; }
+  .showcase .tile__tag { font-size: .78rem; }
+  .showcase .tile__meta { font-size: .64rem; }
+  .showcase__floor { margin-top: 14px; height: 8px; }
 }
 
 .showcase__item { position: relative; display: flex; flex-direction: column; align-items: center; }
