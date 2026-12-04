@@ -405,7 +405,7 @@ def showcase_item(project, prefix):
     for item in meta:
         meta_html += "<span>%s</span>" % item
 
-    return """<li class="showcase__item" data-ownership="%(own)s" style="--tint:%(tint)s">
+    return """<li class="showcase__item reveal" data-ownership="%(own)s" style="--tint:%(tint)s">
   <span class="showcase__glow" aria-hidden="true"></span>
   <a class="device" href="%(href)s" tabindex="-1" aria-hidden="true">
     <span class="device__bezel"><span class="device__screen"><span class="device__track">%(screens)s</span></span></span>
@@ -971,7 +971,7 @@ def build_index():
         Apps I built or led, from fitness and social/dating platforms used by millions to tools I designed and shipped on my own.
       </p>
       {work_filter()}
-      <ul class="showcase reveal">
+      <ul class="showcase">
 {cards}
       </ul>
     </div>
