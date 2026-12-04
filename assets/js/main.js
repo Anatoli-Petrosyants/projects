@@ -33,7 +33,10 @@
             io.unobserve(entry.target);
           }
         });
-      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+      /* threshold 0: any visible pixel counts. A fraction of a tall element
+         (the stacked showcase on a phone runs to thousands of pixels) left a
+         screenful of blank page before it faded in. */
+      }, { rootMargin: "0px 0px -8% 0px", threshold: 0 });
       revealables.forEach(function (el) { io.observe(el); });
     }
   }

@@ -297,7 +297,7 @@ def person_schema():
         "image": BASE_URL + "/assets/img/profile.jpg",
         "sameAs": [SITE["links"]["linkedin"], SITE["links"]["github"], SITE["links"]["upwork"]],
         "knowsAbout": [
-            "iOS development", "Swift", "SwiftUI", "UIKit", "Combine",
+            "Mobile app development", "iOS development", "Swift", "Objective-C", "SwiftUI", "UIKit", "Combine",
             "The Composable Architecture", "HealthKit", "watchOS", "App Store release",
         ],
         "alumniOf": [
@@ -405,7 +405,7 @@ def showcase_item(project, prefix):
     for item in meta:
         meta_html += "<span>%s</span>" % item
 
-    return """<li class="showcase__item" data-ownership="%(own)s" style="--tint:%(tint)s">
+    return """<li class="showcase__item reveal" data-ownership="%(own)s" style="--tint:%(tint)s">
   <span class="showcase__glow" aria-hidden="true"></span>
   <a class="device" href="%(href)s" tabindex="-1" aria-hidden="true">
     <span class="device__bezel"><span class="device__screen"><span class="device__track">%(screens)s</span></span></span>
@@ -971,7 +971,7 @@ def build_index():
         Apps I built or led, from fitness and social/dating platforms used by millions to tools I designed and shipped on my own.
       </p>
       {work_filter()}
-      <ul class="showcase reveal">
+      <ul class="showcase">
 {cards}
       </ul>
     </div>
@@ -988,7 +988,7 @@ def build_index():
   <section class="section" id="experience">
     <div class="wrap">
       <p class="eyebrow">Experience</p>
-      <h2>Fourteen years of iOS</h2>
+      <h2>Fourteen years of mobile</h2>
       <div class="timeline" style="margin-top:32px">
         {''.join(jobs)}
       </div>
@@ -1005,6 +1005,10 @@ def build_index():
           <h3>Off the keyboard</h3>
           <p class="muted">{e(SITE['hobbies'])}</p>
         </div>
+        <div class="card">
+          <h3>Languages</h3>
+          <p class="muted">{e(SITE['languages'])}</p>
+        </div>
       </div>
     </div>
   </section>
@@ -1014,7 +1018,7 @@ def build_index():
       <p class="eyebrow">Open to work</p>
       <h2>Let's build something great.</h2>
       <p class="lead" style="margin-bottom:44px">
-        Available for iOS contract and full-time roles. The fastest way to reach me is email.
+        Available for mobile contract and full-time roles. The fastest way to reach me is email.
       </p>
 
       <div class="contact-grid">
