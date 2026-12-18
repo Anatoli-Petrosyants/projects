@@ -26,5 +26,11 @@
     "project": "sizewise",
     "source": "sizewise.md",
     "updated": "2026-10-13"
+  },
+  {
+    "slug": "ruler",
+    "app": "Ruler",
+    "source": "ruler.md",
+    "updated": "2026-12-18"
   }
 ]
