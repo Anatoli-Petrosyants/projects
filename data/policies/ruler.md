@@ -6,7 +6,7 @@ This privacy policy applies to the **Ruler** app (hereby referred to as "Applica
 
 ## Summary
 
-Ruler turns your device's screen into a true-size ruler, with a level for checking surfaces.
+Ruler turns your device's screen into a true-size ruler.
 
 - The Application does **not** require an account.
 - The Application has **no analytics, tracking, or advertising**, and does not use any third-party analytics or crash-reporting service.
@@ -32,7 +32,7 @@ The Application does not collect personal information, and does not transmit usa
 The Application stores the following **on your device**, in its own local settings storage:
 
 - Your measuring unit (centimetres or inches)
-- Your screen calibration and the level's zero position, if you set them
+- Your screen calibration, and the level's zero position in versions that include the level, if you set them
 - Your ruler preferences, such as start at zero, the magnifier, and haptic feedback
 - The tool you last used, so the Application can reopen it
 - Your theme or appearance choice
@@ -59,7 +59,7 @@ To draw a ruler at true physical size, the Application needs to know how many pi
 
 ## Level and Motion Sensors
 
-The level uses your device's **motion sensors** to find which way is down. Readings are used only while the level is on screen, are processed on your device, and are not recorded or transmitted. If you set your own zero position, only that offset is saved, on your device.
+The level is not available in every version of the Application. Where it is, it uses your device's **motion sensors** to find which way is down. Readings are used only while the level is on screen, are processed on your device, and are not recorded or transmitted. If you set your own zero position, only that offset is saved, on your device.
 
 ---
 
